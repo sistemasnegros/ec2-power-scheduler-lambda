@@ -1,0 +1,44 @@
+# Node dependencies
+node_modules/
+
+# Build artifacts
+dist/
+*.zip
+Archive.zip
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.crt
+
+# Local AWS or infra state
+.aws/
+*.tfstate
+*.tfstate.*
+
+# Local-only folders (never publish)
+private/
+internal/
+**/private/
+**/internal/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# Coverage
+coverage/
+.nyc_output/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
