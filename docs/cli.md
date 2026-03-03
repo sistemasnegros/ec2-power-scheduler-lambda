@@ -1,6 +1,6 @@
-# AWS CLI detallado
+# Detailed AWS CLI Steps
 
-Este documento muestra los comandos manuales (sin `build.sh`) para crear lo mismo con AWS CLI.
+This guide shows manual AWS CLI commands to create the same resources without `build.sh`.
 
 ## Variables
 
@@ -16,14 +16,14 @@ export SCHEDULE_GROUP="default"
 export INSTANCE_IDS='["i-0123456789abcdef0","i-0fedcba9876543210"]'
 ```
 
-## 1) Empaquetar Lambda
+## 1) Package the Lambda
 
 ```bash
 mkdir -p dist
 zip -r dist/lambda.zip index.js package.json package-lock.json node_modules
 ```
 
-## 2) Crear rol IAM de Lambda
+## 2) Create Lambda IAM Role
 
 ```bash
 aws iam create-role \
@@ -38,7 +38,7 @@ aws iam put-role-policy \
   --profile "$AWS_PROFILE" --region "$AWS_REGION"
 ```
 
-## 3) Crear Lambda
+## 3) Create Lambda Function
 
 ```bash
 ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text --profile "$AWS_PROFILE" --region "$AWS_REGION")
@@ -56,7 +56,7 @@ aws lambda create-function \
 LAMBDA_ARN=$(aws lambda get-function --function-name "$LAMBDA_NAME" --query 'Configuration.FunctionArn' --output text --profile "$AWS_PROFILE" --region "$AWS_REGION")
 ```
 
-## 4) Crear rol IAM de Scheduler
+## 4) Create Scheduler IAM Role
 
 ```bash
 SCHEDULER_ROLE_ARN="arn:aws:iam::${ACCOUNT_ID}:role/${SCHEDULER_ROLE_NAME}"
@@ -73,7 +73,7 @@ aws iam put-role-policy \
   --profile "$AWS_PROFILE" --region "$AWS_REGION"
 ```
 
-## 5) Crear schedules (EventBridge Scheduler API nueva)
+## 5) Create Schedules (EventBridge Scheduler API)
 
 ```bash
 aws scheduler create-schedule \
@@ -95,4 +95,4 @@ aws scheduler create-schedule \
   --profile "$AWS_PROFILE" --region "$AWS_REGION"
 ```
 
-Nota: si ya existen recursos, usa `update-function-code`, `update-function-configuration` y `scheduler update-schedule`.
+If resources already exist, use `update-function-code`, `update-function-configuration`, and `scheduler update-schedule`.

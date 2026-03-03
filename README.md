@@ -1,11 +1,11 @@
 # EC2 Power Lambda (Node.js)
 
-Lambda para arrancar o detener instancias EC2 usando un input JSON con:
+Small Lambda function to start or stop EC2 instances using JSON input:
 
-- `action`: `start` o `stop`
-- `instanceIds`: arreglo de IDs de instancia
+- `action`: `start` or `stop`
+- `instanceIds`: array of EC2 instance IDs
 
-## Quick start
+## Quick Start
 
 ```bash
 make install
@@ -13,20 +13,20 @@ cp .env.example .env
 INSTANCE_IDS="i-0123456789abcdef0,i-0fedcba9876543210" make deploy
 ```
 
-`build.sh` crea/actualiza:
+`build.sh` creates or updates:
 
-- rol IAM de Lambda
-- función Lambda
-- rol IAM de EventBridge Scheduler
-- schedules de encendido/apagado con `Input` JSON
+- Lambda IAM role
+- Lambda function
+- EventBridge Scheduler IAM role
+- Start/stop schedules with JSON `Input`
 
-Horarios configurados (Colombia):
+Configured schedule (Colombia time):
 
-- Encender: lunes-viernes 07:00 (`cron(0 7 ? * MON-FRI *)`)
-- Apagar: lunes-viernes 18:00 (`cron(0 18 ? * MON-FRI *)`)
-- Timezone: `America/Bogota`
+- Start: weekdays at 07:00 (`cron(0 7 ? * MON-FRI *)`)
+- Stop: weekdays at 18:00 (`cron(0 18 ? * MON-FRI *)`)
+- Time zone: `America/Bogota`
 
-## Input esperado por la Lambda
+## Lambda Input
 
 ```json
 {
@@ -35,32 +35,32 @@ Horarios configurados (Colombia):
 }
 ```
 
-## Variables principales
+## Main Variables
 
-- `INSTANCE_IDS` (obligatoria): lista separada por coma
+- `INSTANCE_IDS` (required): comma-separated list
 - `AWS_REGION` (default: `us-east-1`)
 - `AWS_PROFILE` (default: `default`)
 - `LAMBDA_NAME` (default: `ec2-power-controller`)
 
-## Seguridad (importante)
+## Security
 
-- No subas `.env`, credenciales, llaves privadas ni archivos de `private/` o `internal/`.
-- La policy IAM con `Resource: "*"` es base funcional; en producción restringe por recursos/tags.
+- Never commit `.env`, credentials, private keys, or files under `private/` or `internal/`.
+- The IAM policy with `Resource: "*"` is functional for setup; restrict by resources/tags in production.
 
-## Estructura para uso público/privado
+## Public vs Private Structure
 
-- `private/`: scripts locales, IDs reales, notas internas (ignorado por git)
-- `internal/`: documentación interna operativa (ignorado por git)
-- `.env`: variables locales privadas (ignorado por git)
-- `.env.example`: plantilla pública sin secretos
+- `private/`: local scripts, real IDs, internal notes (ignored by git)
+- `internal/`: operational internal docs (ignored by git)
+- `.env`: local private variables (ignored by git)
+- `.env.example`: public template without secrets
 
-## Documentación adicional
+## Additional Docs
 
-- Comandos CLI detallados: `docs/cli.md`
-- Comandos rápidos locales: `Makefile`
+- Detailed AWS CLI commands: `docs/cli.md`
+- Local helper commands: `Makefile`
 
-## Respuestas de la Lambda
+## Lambda Responses
 
-- `200`: solicitud enviada correctamente
-- `400`: parámetros inválidos
-- `500`: error interno
+- `200`: request sent successfully
+- `400`: invalid input
+- `500`: internal server error
